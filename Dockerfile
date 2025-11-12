@@ -1,7 +1,16 @@
-FROM php:5.6-apache
+FROM php:8.4-apache
 
 ENV INFORMIXDIR /opt/IBM/informix
 ENV PATH $INFORMIXDIR/bin:$PATH
+
+# Install build dependencies for PDO compilation
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    autoconf \
+    libc-dev \
+    pkg-config \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
 
 #Informix SDK installation
 COPY scripts/install-informix-clientsdk.sh /tmp/
